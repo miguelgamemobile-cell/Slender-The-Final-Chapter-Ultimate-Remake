@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slender: The Final Chapter (Ultimate Remake) by Miguel Droid Game</title>
+    <style>
+        /* Paleta de cores oficial do Itch.io */
+        :root {
+            --cor-fundo-comunidade: #2d2d30;
+            --cor-fundo-pagina: #1a1a1c;
+            --cor-fundo-container: #222224;
+            --cor-itch-rosa: #fa5c5c;
+            --cor-itch-rosa-hover: #ff6b6b;
+            --cor-texto: #dadada;
+            --cor-texto-claro: #ffffff;
+            --cor-borda: #333336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo-comunidade);
+            color: var(--cor-texto);
+            font-size: 14px;
+            padding-bottom: 50px;
+        }
+
+        /* Barra superior estilo Itch.io */
+        .itch-top-bar {
+            background-color: #242424;
+            border-bottom: 1px solid #1f1f1f;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .itch-logo-text {
+            color: var(--cor-itch-rosa);
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .itch-nav a {
+            color: #969696;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 15px;
+        }
+
+        .itch-nav a:hover {
+            color: var(--cor-texto-claro);
+        }
+
+        /* Container Central da Página do Jogo */
+        .wrapper {
+            max-width: 960px;
+            margin: 40px auto;
+            background-color: var(--cor-fundo-pagina);
+            border: 1px solid var(--cor-borda);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        /* Banner de Cabeçalho do Jogo */
+        .game-banner {
+            background-color: #000;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--cor-borda);
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=960') no-repeat center center/cover;
+        }
+
+        .game-banner h1 {
+            color: var(--cor-texto-claro);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .game-banner .subtitle {
+            color: var(--cor-itch-rosa);
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .game-author {
+            color: #969696;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .game-author a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Layout de Conteúdo (Estilo Itch) */
+        .main-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Coluna da Esquerda: Descrição */
+        .description-col h2 {
+            color: var(--cor-texto-claro);
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--cor-borda);
+            padding-bottom: 5px;
+        }
+
+        .description-col p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .feature-list {
+            margin-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* Coluna da Direita: Widget de Download */
+        .download-sidebar {
+            background-color: var(--cor-fundo-container);
+            border: 1px solid var(--cor-borda);
+            padding: 20px;
+            border-radius: 4px;
+            align-self: start;
+        }
+
+        .btn-download-itch {
+            display: block;
+            background-color: var(--cor-itch-rosa);
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 3px;
+            margin-bottom: 15px;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download-itch:hover {
+            background-color: var(--cor-itch-rosa-hover);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        .info-row .label {
+            color: #969696;
+        }
+
+        .info-row .value {
+            color: var(--cor-texto-claro);
+            font-weight: bold;
+        }
+
+        /* Rodapé estilo Itch */
+        .itch-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #717174;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR PERSONALIZADA -->
+    <div class="itch-top-bar">
+        <a href="#" class="itch-logo-text">Miguel Droid Game</a>
+        <div class="itch-nav">
+            <a href="#">Games</a>
+            <a href="#">About</a>
+        </div>
+    </div>
+
+    <!-- WRAPPER CENTRAL -->
+    <div class="wrapper">
+        
+        <!-- BANNER DO JOGO -->
+        <div class="game-banner">
+            <h1>Slender: The Final Chapter</h1>
+            <div class="subtitle">(Ultimate Remake)</div>
+            <div class="game-author">A game by <a href="#dev">Miguel Droid Game</a></div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="main-content">
+            
+            <!-- COLUNA DA ESQUERDA -->
+            <div class="description-col">
+                <h2>Description</h2>
+                <p>Atmosfera sombria, imersão total e um terror implacável. Sobreviva à escuridão profunda e encare o capítulo final nesta recriação brutal produzida de forma independente.</p>
+                
+                <h2>Features</h2>
+                <ul class="feature-list">
+                    <li><strong>Terror Hardcore:</strong> Mecânicas de sobrevivência tensas e jogabilidade afiada feitas para testar os seus limites psicológicos.</li>
+                    <li><strong>Design de Som Imersivo:</strong> Uma atmosfera tensa embalada por efeitos sonoros e ambientação assustadora que ditam o ritmo do suspense.</li>
+                    <li><strong>Gráficos Sobrenaturais:</strong> Estética sombria de alto impacto visual, trazendo o Slender para a nova geração com um visual assustador.</li>
+                </ul>
+
+                <h2 id="dev">About the Developer</h2>
+                <p><strong>Miguel Droid Game</strong> é um criador independente focado em trazer experiências intensas e imersivas. Responsável por toda a estrutura do projeto, desde a programação das mecânicas do Slender até os upgrades visuais e o design de som que acompanha a sua jornada pela escuridão.</p>
+            </div>
+
+            <!-- SIDEBAR DE DOWNLOAD (DIREITA) -->
+            <div class="download-sidebar">
+                <a href="https://www.mediafire.com/file/xtchbnjopv9pr59/Slender+The+Final+Chapter+(Ultimate+Remake).zip/file" target="_blank" class="btn-cta btn-download-itch">Download Now</a>
+                
+                <div class="info-row">
+                    <span class="label">Status</span>
+                    <span class="value">Released</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Platforms</span>
+                    <span class="value">Windows (PC)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Author</span>
+                    <span class="value">Miguel Droid Game</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Genre</span>
+                    <span class="value">Horror</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Tags</span>
+                    <span class="value">Slender, Terror, Remake</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <div class="itch-footer">
+        <p>Slender: The Final Chapter (Ultimate Remake) &copy; 2026 &middot; Published by Miguel Droid Game</p>
+    </div>
+
+</body>
+</html>
